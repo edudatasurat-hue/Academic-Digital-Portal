@@ -9,10 +9,10 @@
   <!-- Favicon จากไฟล์โลโก้หน่วยงาน -->
   <link rel="icon" type="image/png" href="ตราสัญลักษณ์สำนักการศึกษาเทศบาลนครสุราษฎร์ธานี.png" />
 
-  <!-- Google Fonts: Prompt (หัวข้อ), IBM Plex Sans Thai (เนื้อหา), Plus Jakarta Sans (ตัวเลข/อังกฤษ) -->
+  <!-- Google Fonts: IBM Plex Sans Thai & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,15 +26,14 @@
       theme: {
         extend: {
           fontFamily: {
-            heading: ['"Prompt"', '"Plus Jakarta Sans"', 'sans-serif'],
             sans: ['"IBM Plex Sans Thai"', '"Plus Jakarta Sans"', 'sans-serif'],
-            num: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif'],
           },
           animation: {
             'blob-slow': 'blob 14s infinite ease-in-out',
             'blob-slower': 'blob 18s infinite ease-in-out reverse',
             'float': 'float 6s ease-in-out infinite',
-            'shimmer': 'shimmer 2.8s linear infinite',
+            'shimmer': 'shimmer 3s linear infinite',
           },
           keyframes: {
             blob: {
@@ -57,21 +56,21 @@
   </script>
 
   <style>
-    /* พื้นฐานและลายจุด Dot Grid จางๆ */
     body {
       font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
 
+    /* พื้นหลังลายจุด Dot Grid */
     .dot-grid {
-      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
       background-size: 24px 24px;
     }
     .dark .dot-grid {
       background-image: radial-gradient(rgba(167, 139, 250, 0.12) 1px, transparent 1px);
     }
 
-    /* การ์ดกระจกฝ้า (Frosted Glass & Tactile Hover) */
+    /* การ์ดกระจกฝ้า Glassmorphism */
     .glass-card {
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px);
@@ -91,19 +90,19 @@
     .btn-gold-shimmer {
       background: linear-gradient(110deg, #f59e0b 0%, #fbbf24 35%, #fef08a 50%, #f59e0b 65%, #d97706 100%);
       background-size: 220% 100%;
-      animation: shimmer 3.5s linear infinite;
+      animation: shimmer 3.2s linear infinite;
     }
     .btn-gold-shimmer:hover {
       filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
-    /* ไอคอนกล่อง 3D Glossy */
+    /* กล่องไอคอน 3D Glossy */
     .icon-3d {
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 10px 22px -6px var(--glow-color, rgba(99, 102, 241, 0.45));
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 10px 22px -6px var(--glow-color, rgba(99, 102, 241, 0.45));
     }
 
-    /* Scrollbar สวยงาม */
+    /* Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
@@ -113,18 +112,18 @@
 
 <body class="bg-[#F6F7FB] dark:bg-[#090D1A] text-slate-800 dark:text-slate-100 antialiased selection:bg-violet-600 selection:text-white min-h-screen flex flex-col transition-colors duration-300">
 
-  <!-- ==================== ANIMATED AURORA MESH & DOT GRID BACKGROUND ==================== -->
+  <!-- ==================== ANIMATED AURORA ORBS & DOT GRID ==================== -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="absolute inset-0 dot-grid"></div>
-    <!-- วงกลมแสงฟุ้งสีม่วงไลแลค -->
+    <!-- แสงฟุ้งสีม่วงไลแลค -->
     <div class="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-violet-400/25 dark:bg-violet-600/20 blur-[100px] animate-blob-slow"></div>
-    <!-- วงกลมแสงฟุ้งสีฟ้าไซอัน -->
-    <div class="absolute top-24 -right-24 w-[420px] h-[420px] rounded-full bg-sky-400/25 dark:bg-cyan-500/15 blur-[100px] animate-blob-slower"></div>
-    <!-- วงกลมแสงฟุ้งสีทองอ่อน -->
+    <!-- แสงฟุ้งสีฟ้าไซอัน -->
+    <div class="absolute top-24 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-400/25 dark:bg-cyan-500/15 blur-[100px] animate-blob-slower"></div>
+    <!-- แสงฟุ้งสีทองอ่อน -->
     <div class="absolute bottom-0 left-1/3 w-[380px] h-[380px] rounded-full bg-amber-300/20 dark:bg-amber-500/10 blur-[110px] animate-blob-slow"></div>
   </div>
 
-  <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+  <!-- ==================== 1. TOP GLASSMORPHISM NAVBAR ==================== -->
   <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 pt-3 pb-2">
     <nav class="max-w-7xl mx-auto rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/70 dark:border-slate-800/90 shadow-lg shadow-slate-900/5 px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
       <!-- โลโก้และชื่อหน่วยงาน -->
@@ -142,7 +141,7 @@
           </div>
         </div>
         <div class="truncate">
-          <div id="navOrgTitle" class="font-heading font-bold text-slate-900 dark:text-white text-base sm:text-lg leading-tight truncate">
+          <div id="navOrgTitle" class="font-bold text-slate-900 dark:text-white text-base sm:text-lg leading-tight truncate">
             ฝ่ายวิชาการ
           </div>
           <div id="navOrgSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
@@ -151,12 +150,12 @@
         </div>
       </a>
 
-      <!-- ด้านขวา: Live Clock + ปุ่มสลับโหมดสว่าง/มืด -->
+      <!-- ด้านขวา: นาฬิกาเรียลไทม์ + ปุ่มสลับ Light/Dark Mode -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Live Thai Clock Pill -->
+        <!-- Real-time Thai Date & Clock -->
         <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/80 text-xs font-medium text-slate-600 dark:text-slate-300">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-violet-600 dark:text-violet-400"></i>
-          <span id="liveClockText" class="font-num tabular-nums">กำลังโหลดเวลา...</span>
+          <span id="liveClockText" class="font-display tabular-nums">กำลังโหลดเวลา...</span>
         </div>
 
         <!-- Light / Dark Mode Toggle -->
@@ -168,19 +167,21 @@
           title="สลับโหมดสว่าง / มืด"
           aria-label="สลับโหมดสว่าง / มืด"
         >
-          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
 
-        <!-- ปุ่มลัดระบบคุมวัสดุ -->
-        <button
-          type="button"
-          onclick="openLink(PORTAL_CONFIG.inventory.mainUrl, 'PORTAL_CONFIG.inventory.mainUrl', 'ระบบคุมวัสดุ ฝ่ายวิชาการ')"
+        <!-- ปุ่มลัดเข้าระบบคุมพัสดุ -->
+        <a
+          id="navInventoryBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
           class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-violet-600/25 transition-all active:scale-95"
         >
           <i data-lucide="package" class="w-4 h-4"></i>
-          <span>คุมวัสดุ</span>
-        </button>
+          <span>คุมพัสดุ</span>
+        </a>
       </div>
     </nav>
   </header>
@@ -188,9 +189,8 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-10 sm:space-y-14">
 
-    <!-- ==================== 2. HERO SECTION & INTERACTIVE SEARCH ==================== -->
+    <!-- ==================== 2. HERO SECTION, SEARCH & FILTER PILLS ==================== -->
     <section class="text-center max-w-4xl mx-auto space-y-6">
-      <!-- Status Badge -->
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 dark:bg-slate-900/80 border border-violet-200/70 dark:border-violet-800/60 shadow-sm backdrop-blur-md text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -199,29 +199,28 @@
         <span>พร้อมให้บริการออนไลน์ • Academic Digital Portal</span>
       </div>
 
-      <!-- พาดหัว Gradient -->
       <div class="space-y-3">
-        <h1 class="font-heading text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.18] text-slate-900 dark:text-white">
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.18] text-slate-900 dark:text-white">
           ศูนย์รวมระบบงานออนไลน์
-          <span class="block sm:inline bg-gradient-to-r from-violet-600 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
+          <span class="block sm:inline bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">
             ฝ่ายวิชาการ
           </span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          เชื่อมต่อระบบคุมวัสดุ หลักสูตร สื่อนวัตกรรม และฐานข้อมูลสถิติทางการศึกษาของสำนักการศึกษา เทศบาลนครสุราษฎร์ธานี ไว้ในหน้าเดียว
+          เชื่อมต่อระบบคุมพัสดุ การพัฒนาหลักสูตร สื่อเทคโนโลยีและนวัตกรรม และฐานข้อมูลสถิติทางการศึกษาของสำนักการศึกษา เทศบาลนครสุราษฎร์ธานี ไว้ในหน้าเดียว
         </p>
       </div>
 
-      <!-- Interactive Search Bar + Category Filter Pills -->
+      <!-- ช่องค้นหาแบบ Real-time + ปุ่ม Filter หมวดหมู่ -->
       <div class="max-w-2xl mx-auto space-y-4 pt-1">
         <div class="relative group">
-          <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-violet-500 via-sky-500 to-amber-400 opacity-25 group-focus-within:opacity-60 blur transition duration-300"></div>
+          <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-violet-500 via-cyan-500 to-amber-400 opacity-25 group-focus-within:opacity-60 blur transition duration-300"></div>
           <div class="relative flex items-center">
             <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-violet-600 dark:group-focus-within:text-violet-400 absolute left-4 transition-colors"></i>
             <input
               type="text"
               id="instantSearch"
-              placeholder="ค้นหาระบบงาน เช่น คุมวัสดุ, เบิกจ่าย, นิเทศ, O-NET, E-Learning..."
+              placeholder="ค้นหาระบบงาน เช่น คุมพัสดุ, เบิกจ่าย, นิเทศ, E-Learning, สถิติ..."
               class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-700/80 text-sm sm:text-base text-slate-800 dark:text-white placeholder:text-slate-400 focus:outline-none shadow-lg shadow-slate-900/5"
             />
             <button
@@ -236,17 +235,17 @@
           </div>
         </div>
 
-        <!-- Filter Pills -->
+        <!-- Category Filter Pills -->
         <div id="filterPills" class="flex flex-wrap items-center justify-center gap-2">
-          <!-- เรนเดอร์จาก JS -->
+          <!-- เรนเดอร์จาก JavaScript -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. FEATURED SPOTLIGHT BENTO CARD (ระบบคุมวัสดุ) ==================== -->
-    <section id="featuredSection" data-category="central" data-searchable="ระบบคุมวัสดุ ฝ่ายวิชาการ google apps script เบิกจ่ายวัสดุ ตรวจสอบสต็อกคงเหลือ คู่มือการใช้งาน">
+    <!-- ==================== 3. FEATURED BENTO CARD (ระบบคุมพัสดุ ฝ่ายวิชาการ) ==================== -->
+    <section id="featuredSection" data-category="central" data-searchable="ระบบคุมพัสดุ คุมวัสดุ ฝ่ายวิชาการ google apps script รายการพัสดุในคลัง เบิก-จ่ายพัสดุออนไลน์ ตรวจสอบสถานะ">
       <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#1E1B4B] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-violet-950/30 border border-violet-400/20">
-        <!-- แสง Glow และไอคอน 3D ลอยประดับด้านหลัง -->
+        <!-- แสง Glow ประดับพื้นหลัง -->
         <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
         <div class="pointer-events-none hidden lg:flex absolute right-[42%] top-8 opacity-15 animate-float">
@@ -262,44 +261,37 @@
                 ระบบงานส่วนกลาง • ไฮไลต์
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-violet-100 text-xs font-medium">
-                <i data-lucide="zap" class="w-3.5 h-3.5 text-sky-300"></i>
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
                 Google Apps Script
               </span>
             </div>
 
             <div class="space-y-2.5">
-              <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                ระบบคุมวัสดุ ฝ่ายวิชาการ
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                ระบบคุมพัสดุ ฝ่ายวิชาการ
               </h2>
               <p class="text-sm sm:text-base text-violet-100/85 leading-relaxed max-w-xl">
-                บริหารจัดการคลังวัสดุสำนักงาน บันทึกการเบิก-จ่าย ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานประจำเดือนได้อย่างสะดวกรวดเร็ว
+                บริหารจัดการคลังพัสดุสำนักงาน บันทึกการเบิก-จ่ายออนไลน์ ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานได้อย่างสะดวกรวดเร็ว
               </p>
             </div>
 
             <!-- ปุ่มหลักสีทอง-อำพัน Shimmer -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                type="button"
-                onclick="openLink(PORTAL_CONFIG.inventory.mainUrl, 'PORTAL_CONFIG.inventory.mainUrl', 'ระบบคุมวัสดุ ฝ่ายวิชาการ')"
-                class="btn-gold-shimmer inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl text-slate-950 font-heading font-bold text-sm sm:text-base shadow-xl shadow-amber-500/30 transition-all active:scale-95"
+              <a
+                id="heroInventoryBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold-shimmer inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/30 transition-all active:scale-95"
               >
                 <i data-lucide="package-check" class="w-5 h-5"></i>
-                <span>เข้าสู่ระบบคุมวัสดุ</span>
+                <span>เข้าสู่ระบบคุมพัสดุ</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-
-              <button
-                type="button"
-                onclick="openGuideModal()"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-medium text-sm transition-all backdrop-blur-md"
-              >
-                <i data-lucide="help-circle" class="w-4 h-4 text-amber-300"></i>
-                <span>วิธีเชื่อมต่อลิงก์</span>
-              </button>
+              </a>
             </div>
           </div>
 
-          <!-- ฝั่งขวา: 3 Mini Interactive Glass Cards -->
+          <!-- ฝั่งขวา: 3 Mini Glass Shortcut Cards -->
           <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3" id="inventoryMiniCards">
             <!-- เรนเดอร์จาก PORTAL_CONFIG.inventory.miniCards -->
           </div>
@@ -307,12 +299,12 @@
       </div>
     </section>
 
-    <!-- ==================== 4. โซน "3 งานหลัก ฝ่ายวิชาการ" (VIBRANT SHOWCASE CARDS) ==================== -->
+    <!-- ==================== 4. 3 งานหลัก ฝ่ายวิชาการ (3-COLUMN BENTO GRID) ==================== -->
     <section id="divisionsSection" class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400">Core Divisions</span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 font-display">Core Divisions</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
             3 งานหลัก ฝ่ายวิชาการ
           </h2>
         </div>
@@ -329,7 +321,7 @@
         <div class="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 flex items-center justify-center mx-auto">
           <i data-lucide="search-x" class="w-7 h-7"></i>
         </div>
-        <h3 class="font-heading font-bold text-slate-800 dark:text-white text-lg">ไม่พบระบบงานที่ค้นหา</h3>
+        <h3 class="font-bold text-slate-800 dark:text-white text-lg">ไม่พบระบบงานที่ค้นหา</h3>
         <p class="text-sm text-slate-500 dark:text-slate-400">ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองเพื่อดูระบบทั้งหมด</p>
         <button
           type="button"
@@ -342,22 +334,9 @@
       </div>
     </section>
 
-    <!-- ==================== 5. QUICK LINKS & ANNOUNCEMENTS STRIP ==================== -->
-    <section id="quickStripSection" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-          ทางลัดและคลังเอกสารด่วน
-        </h2>
-      </div>
-
-      <div id="quickLinksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- เรนเดอร์จาก PORTAL_CONFIG.quickLinks -->
-      </div>
-    </section>
-
   </main>
 
-  <!-- ==================== 6. MODERN CLEAN FOOTER ==================== -->
+  <!-- ==================== 5. CLEAN FOOTER ==================== -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/75 backdrop-blur-lg mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-5">
       <div class="flex items-center gap-3.5">
@@ -371,7 +350,7 @@
           <i data-lucide="building-2" class="hidden w-5 h-5 text-violet-600"></i>
         </div>
         <div class="text-center sm:text-left">
-          <div class="font-heading font-bold text-slate-900 dark:text-white text-sm">
+          <div class="font-bold text-slate-900 dark:text-white text-sm">
             ฝ่ายวิชาการ สำนักการศึกษา เทศบาลนครสุราษฎร์ธานี
           </div>
           <div id="footerContact" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -380,100 +359,22 @@
         </div>
       </div>
 
-      <div class="text-xs text-slate-400 dark:text-slate-500 font-num">
+      <div class="text-xs text-slate-400 dark:text-slate-500 font-display">
         &copy; <span id="currentYear"></span> Academic Division • Surat Thani City Municipality
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: แจ้งเตือนเมื่อยังไม่ได้เชื่อมต่อลิงก์ ==================== -->
-  <div id="linkWarningModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
-      <div class="flex items-start justify-between gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-          <i data-lucide="link-2" class="w-6 h-6"></i>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('linkWarningModal')"
-          class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white transition-colors"
-        >
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-2">
-        <h3 class="font-heading text-lg font-bold text-slate-900 dark:text-white">
-          ระบบนี้กำลังอยู่ระหว่างเชื่อมต่อลิงก์
-        </h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          เมนู <strong id="modalSystemName" class="text-violet-600 dark:text-violet-400"></strong> ยังไม่ได้ระบุ URL ปลายทาง สามารถนำลิงก์ Google Apps Script หรือ URL จริงมาวางได้ที่ตัวแปร <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-violet-600 dark:text-violet-400 font-mono text-xs">PORTAL_CONFIG</code>
-        </p>
-      </div>
-
-      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">ตำแหน่งที่ต้องแก้ไข</div>
-        <code id="modalConfigPath" class="block text-xs sm:text-sm font-mono text-violet-600 dark:text-amber-300 break-all font-semibold"></code>
-      </div>
-
-      <div class="flex justify-end">
-        <button
-          type="button"
-          onclick="closeModal('linkWarningModal')"
-          class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold transition-colors"
-        >
-          เข้าใจแล้ว
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 2: คู่มือการเชื่อมต่อ Google Apps Script & GitHub Pages ==================== -->
-  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-            <i data-lucide="book-open-check" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="font-heading text-base sm:text-lg font-bold text-slate-900 dark:text-white">คู่มือการใช้งาน & เชื่อมต่อลิงก์</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">ระบบคุมวัสดุ ฝ่ายวิชาการ</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="closeModal('guideModal')"
-          class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white transition-colors"
-        >
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-        <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
-          <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-          <div><strong class="text-slate-900 dark:text-white">นำลิงก์ Apps Script มาใส่:</strong> เปิดไฟล์ <code class="font-mono text-xs text-violet-600 dark:text-amber-300">index.html</code> แล้ววางลิงก์ Web App (<code class="font-mono text-xs">/exec</code>) ที่ <code class="font-mono text-xs text-violet-600 dark:text-amber-300">PORTAL_CONFIG.inventory.mainUrl</code></div>
-        </li>
-        <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
-          <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-          <div><strong class="text-slate-900 dark:text-white">อัปโหลดขึ้น GitHub:</strong> นำไฟล์ <code class="font-mono text-xs">index.html</code> และ <code class="font-mono text-xs">ตราสัญลักษณ์สำนักการศึกษาเทศบาลนครสุราษฎร์ธานี.png</code> ไว้ใน Repository เดียวกัน</div>
-        </li>
-        <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
-          <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-          <div><strong class="text-slate-900 dark:text-white">เปิดใช้งาน GitHub Pages:</strong> ไปที่ Settings &gt; Pages &gt; เลือก Branch <code class="font-mono text-xs">main</code> แล้วกด Save ก็ได้ลิงก์เว็บใช้งานจริงทันที</div>
-        </li>
-      </ol>
-
-      <div class="flex justify-end">
-        <button
-          type="button"
-          onclick="closeModal('guideModal')"
-          class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-violet-600 hover:bg-violet-600 dark:hover:bg-violet-500 text-white text-sm font-semibold transition-colors"
-        >
-          ปิดหน้าต่าง
-        </button>
-      </div>
+  <!-- ==================== SLEEK TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 shadow-2xl border border-white/10 dark:border-slate-200 backdrop-blur-md">
+      <i data-lucide="info" class="w-4 h-4 text-amber-400 dark:text-violet-600 shrink-0"></i>
+      <span id="toastMessage" class="text-xs sm:text-sm font-medium whitespace-nowrap">ระบบนี้กำลังอยู่ระหว่างการเชื่อมต่อลิงก์</span>
     </div>
   </div>
 
@@ -483,12 +384,12 @@
      * ============================================================================
      * PORTAL_CONFIG — ศูนย์รวมการตั้งค่าลิงก์ทั้งหมด (แก้ไขที่นี่จุดเดียว!)
      * ============================================================================
-     * วิธีใส่ลิงก์ Google Apps Script:
-     * - นำ URL ที่ได้จากการ Deploy Web App (ลงท้ายด้วย /exec)
-     *   มาวางแทนคำว่า 'YOUR_APPS_SCRIPT_URL'
-     * - สามารถใส่ลิงก์ระบบย่อยของ 3 งานหลักแทนเครื่องหมาย '#' ได้ทันที
+     * หากต้องการเพิ่มลิงก์ Google Apps Script หรือเว็บไซต์ในอนาคต
+     * สามารถนำ URL จริงมาวางแทนเครื่องหมาย '#' ได้เลยครับ
      * ============================================================================
      */
+    const INVENTORY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw42iLi0RUaJOMNqdv_Hi2Lvsyh5foLz80r0L4LZboFkdMJRa_bzkccSYdMJVnGjV69_g/exec';
+
     const PORTAL_CONFIG = {
       org: {
         title: 'ฝ่ายวิชาการ',
@@ -496,31 +397,27 @@
         contact: 'ถ.ตลาดใหม่ ต.ตลาด อ.เมือง จ.สุราษฎร์ธานี 84000 • โทร. 077-272559',
       },
 
-      // ⭐ 1. ระบบคุมวัสดุ ฝ่ายวิชาการ (นำลิงก์ Google Apps Script มาวางตรงนี้)
+      // ⭐ 1. ระบบคุมพัสดุ ฝ่ายวิชาการ (เชื่อมต่อ Google Apps Script เรียบร้อยแล้ว)
       inventory: {
-        mainUrl: 'YOUR_APPS_SCRIPT_URL', // <-- วางลิงก์หลักของ Apps Script ที่นี่
+        mainUrl: INVENTORY_SCRIPT_URL,
         miniCards: [
           {
-            title: 'เบิก-จ่ายวัสดุ',
-            subtitle: 'ยื่นคำขอและบันทึกการเบิก',
-            icon: 'clipboard-list',
-            url: 'YOUR_APPS_SCRIPT_URL', // <-- ลิงก์หน้าเบิก-จ่าย (ใส่ลิงก์เดียวกันได้)
-            configKey: 'PORTAL_CONFIG.inventory.miniCards[0].url',
-          },
-          {
-            title: 'ตรวจสอบสต็อกคงเหลือ',
-            subtitle: 'เช็กยอดวัสดุแบบเรียลไทม์',
+            title: 'รายการพัสดุในคลัง',
+            subtitle: 'ดูรายการและยอดคงเหลือแบบเรียลไทม์',
             icon: 'boxes',
-            url: 'YOUR_APPS_SCRIPT_URL', // <-- ลิงก์หน้าตรวจสอบสต็อก
-            configKey: 'PORTAL_CONFIG.inventory.miniCards[1].url',
+            url: INVENTORY_SCRIPT_URL,
           },
           {
-            title: 'คู่มือการใช้งาน',
-            subtitle: 'ขั้นตอนการใช้งานระบบคุมวัสดุ',
-            icon: 'book-open',
-            action: 'guide', // เปิด Modal คู่มือ (หรือเปลี่ยนเป็น url: 'https://...' ได้)
-            url: '#',
-            configKey: 'PORTAL_CONFIG.inventory.miniCards[2].url',
+            title: 'เบิก-จ่ายพัสดุออนไลน์',
+            subtitle: 'ยื่นคำขอและบันทึกการเบิก-จ่าย',
+            icon: 'clipboard-list',
+            url: INVENTORY_SCRIPT_URL,
+          },
+          {
+            title: 'ตรวจสอบสถานะ',
+            subtitle: 'ติดตามประวัติการเบิกและอนุมัติ',
+            icon: 'activity',
+            url: INVENTORY_SCRIPT_URL,
           },
         ],
       },
@@ -530,80 +427,49 @@
         {
           id: 'curriculum',
           category: 'curriculum',
-          filterLabel: 'งานหลักสูตรฯ',
           theme: 'emerald',
           icon: 'award',
           titleTh: 'งานส่งเสริมคุณภาพและพัฒนาหลักสูตร',
           titleEn: 'Curriculum & Quality Promotion',
-          desc: 'ส่งเสริมการพัฒนาหลักสูตรสถานศึกษา การนิเทศติดตาม และการยกระดับคุณภาพผู้เรียน',
           links: [
-            { title: 'ระบบนิเทศ ติดตามและประเมินผล', url: '#' },
-            { title: 'คลังหลักสูตรสถานศึกษา', url: '#' },
+            { title: 'พัฒนาหลักสูตรสถานศึกษา', url: '#' },
             { title: 'ยกระดับผลสัมฤทธิ์ทางการเรียน', url: '#' },
+            { title: 'งานนิเทศ ติดตาม ประเมินผล', url: '#' },
+            { title: 'พัฒนาศักยภาพบุคลากรครู', url: '#' },
           ],
         },
         {
           id: 'edtech',
           category: 'edtech',
-          filterLabel: 'งานสื่อและนวัตกรรมฯ',
           theme: 'violet',
           icon: 'cpu',
           titleTh: 'งานพัฒนาสื่อเทคโนโลยีและนวัตกรรมทางการศึกษา',
           titleEn: 'EdTech & Educational Innovation',
-          desc: 'พัฒนาสื่อดิจิทัล แพลตฟอร์มการเรียนรู้ และส่งเสริมนวัตกรรมเทคโนโลยีการศึกษา',
           links: [
-            { title: 'คลังสื่อดิจิทัล & E-Learning', url: '#' },
-            { title: 'ระบบส่งผลงานนวัตกรรมการศึกษา', url: '#' },
-            { title: 'ศูนย์เทคโนโลยีสารสนเทศ (ICT)', url: '#' },
+            { title: 'ผลิตสื่อการเรียนรู้ดิจิทัล & E-Learning', url: '#' },
+            { title: 'นวัตกรรมและเทคโนโลยีการเรียนการสอน', url: '#' },
+            { title: 'ระบบสารสนเทศและเทคโนโลยี ICT', url: '#' },
+            { title: 'คลังสื่อและนวัตกรรมการศึกษา', url: '#' },
           ],
         },
         {
           id: 'data',
           category: 'data',
-          filterLabel: 'งานข้อมูลและสถิติฯ',
-          theme: 'sky',
+          theme: 'cyan',
           icon: 'bar-chart-3',
           titleTh: 'งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ',
           titleEn: 'Data, Statistics & Academic Advisory',
-          desc: 'รวบรวมข้อมูลสารสนเทศ สถิติผลทดสอบระดับชาติ และให้คำปรึกษาทางวิชาการ',
           links: [
-            { title: 'Education Data Dashboard (ข้อมูลสารสนเทศ)', url: '#' },
-            { title: 'สถิติและผลทดสอบทางการศึกษา (RT/NT/O-NET)', url: '#' },
-            { title: 'ช่องทางขอรับคำปรึกษาทางวิชาการ', url: '#' },
+            { title: 'ฐานข้อมูลสารสนเทศการศึกษา', url: '#' },
+            { title: 'บริการข้อมูลสถิติและรายงานวิชาการ', url: '#' },
+            { title: 'ให้คำแนะนำและช่วยเหลือทางวิชาการ', url: '#' },
+            { title: 'วิจัยและเผยแพร่องค์ความรู้', url: '#' },
           ],
-        },
-      ],
-
-      // ⭐ 3. โซนทางลัด & ประกาศข่าวสาร
-      quickLinks: [
-        {
-          title: 'ดาวน์โหลดแบบฟอร์ม',
-          subtitle: 'แบบฟอร์มเบิกวัสดุและเอกสารวิชาการ',
-          icon: 'file-down',
-          color: 'violet',
-          url: '#',
-          configKey: 'PORTAL_CONFIG.quickLinks[0].url',
-        },
-        {
-          title: 'ปฏิทินปฏิบัติงานวิชาการ',
-          subtitle: 'กำหนดการและกิจกรรมประจำปีการศึกษา',
-          icon: 'calendar-days',
-          color: 'amber',
-          url: '#',
-          configKey: 'PORTAL_CONFIG.quickLinks[1].url',
-        },
-        {
-          title: 'ช่องทางติดต่อด่วน',
-          subtitle: 'ประสานงานฝ่ายวิชาการ สำนักการศึกษา',
-          icon: 'phone-call',
-          color: 'sky',
-          url: '#',
-          configKey: 'PORTAL_CONFIG.quickLinks[2].url',
         },
       ],
     };
 
-    // ชุดธีมสี Vibrant สำหรับ 3 งานหลัก
+    // ชุดธีมสีสำหรับ 3 งานหลัก
     const THEME_STYLES = {
       emerald: {
         topBar: 'from-emerald-400 via-teal-500 to-emerald-600',
@@ -621,61 +487,61 @@
         subText: 'text-violet-600 dark:text-violet-400',
         linkHover: 'hover:bg-violet-50 dark:hover:bg-violet-950/60 hover:text-violet-700 dark:hover:text-violet-300 hover:border-violet-200 dark:hover:border-violet-800',
       },
-      sky: {
-        topBar: 'from-sky-400 via-blue-500 to-indigo-500',
-        iconBg: 'from-sky-400 to-blue-600',
-        glowColor: 'rgba(14, 165, 233, 0.45)',
-        cardHover: 'hover:border-sky-300 dark:hover:border-sky-500/60 hover:shadow-xl hover:shadow-sky-500/10',
-        subText: 'text-sky-600 dark:text-sky-400',
-        linkHover: 'hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-700 dark:hover:text-sky-300 hover:border-sky-200 dark:hover:border-sky-800',
+      cyan: {
+        topBar: 'from-cyan-400 via-sky-500 to-blue-600',
+        iconBg: 'from-cyan-400 to-blue-600',
+        glowColor: 'rgba(6, 182, 212, 0.45)',
+        cardHover: 'hover:border-cyan-300 dark:hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-500/10',
+        subText: 'text-cyan-600 dark:text-cyan-400',
+        linkHover: 'hover:bg-cyan-50 dark:hover:bg-cyan-950/60 hover:text-cyan-700 dark:hover:text-cyan-300 hover:border-cyan-200 dark:hover:border-cyan-800',
       },
     };
 
     const FILTER_OPTIONS = [
       { id: 'all', label: 'ทั้งหมด' },
       { id: 'central', label: 'ระบบส่วนกลาง' },
-      { id: 'curriculum', label: 'งานหลักสูตรฯ' },
-      { id: 'edtech', label: 'งานสื่อและนวัตกรรมฯ' },
-      { id: 'data', label: 'งานข้อมูลและสถิติฯ' },
+      { id: 'curriculum', label: 'ส่งเสริมคุณภาพฯ' },
+      { id: 'edtech', label: 'สื่อเทคโนโลยีฯ' },
+      { id: 'data', label: 'ข้อมูลและสถิติฯ' },
     ];
 
     let activeFilter = 'all';
     let currentSearch = '';
+    let toastTimer = null;
 
-    // ตรวจสอบว่าเป็นลิงก์ Placeholder หรือไม่
+    // ตรวจสอบว่าเป็นลิงก์ที่ยังไม่พร้อมใช้งานหรือไม่
     function isPlaceholder(url) {
-      return !url || url === '#' || url.includes('YOUR_APPS_SCRIPT_URL');
+      return !url || url === '#' || url.trim() === '';
     }
 
-    // เปิดลิงก์หรือแสดง Modal แจ้งเตือน
-    function openLink(url, configPath, systemName) {
+    // แสดง Toast แจ้งเตือน
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // จัดการเมื่อคลิกลิงก์ระบบย่อย
+    function handleSystemClick(event, url) {
       if (isPlaceholder(url)) {
-        document.getElementById('modalSystemName').textContent = systemName;
-        document.getElementById('modalConfigPath').textContent = configPath;
-        const modal = document.getElementById('linkWarningModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        return;
+        event.preventDefault();
+        showToast('ระบบนี้กำลังอยู่ระหว่างการเชื่อมต่อลิงก์');
       }
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function openGuideModal() {
-      const modal = document.getElementById('guideModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
     }
 
     // สลับ Light / Dark Mode
     function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       try {
         localStorage.setItem('academic_portal_theme', isDark ? 'dark' : 'light');
       } catch (e) {}
@@ -690,7 +556,7 @@
       } catch (e) {}
     }
 
-    // อัปเดตเวลาและวันที่ภาษาไทยแบบ Real-time
+    // อัปเดตวันที่และเวลาภาษาไทยแบบ Real-time
     function updateLiveClock() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('th-TH', {
@@ -729,19 +595,17 @@
       }).join('');
     }
 
-    // เรนเดอร์ Mini Glass Cards ในกล่องระบบคุมวัสดุ
+    // เรนเดอร์ Mini Glass Cards ในกล่องระบบคุมพัสดุ
     function renderInventoryMiniCards() {
       const container = document.getElementById('inventoryMiniCards');
       container.innerHTML = PORTAL_CONFIG.inventory.miniCards
         .map((card) => {
-          const clickHandler =
-            card.action === 'guide'
-              ? `openGuideModal()`
-              : `openLink('${card.url}', '${card.configKey}', '${card.title}')`;
           return `
-            <button
-              type="button"
-              onclick="${clickHandler}"
+            <a
+              href="${card.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleSystemClick(event, '${card.url}')"
               class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 hover:border-amber-300/40 text-left backdrop-blur-md transition-all hover:-translate-y-0.5"
             >
               <div class="flex items-center gap-3.5 min-w-0">
@@ -749,22 +613,22 @@
                   <i data-lucide="${card.icon}" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                  <div class="font-heading font-semibold text-sm text-white truncate">${card.title}</div>
+                  <div class="font-semibold text-sm text-white truncate">${card.title}</div>
                   <div class="text-xs text-violet-200/80 truncate">${card.subtitle}</div>
                 </div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-violet-300 group-hover:text-amber-300 group-hover:translate-x-1 transition-all shrink-0"></i>
-            </button>
+            </a>
           `;
         })
         .join('');
     }
 
-    // เรนเดอร์ 3 งานหลัก + กรองตาม Search และ Filter
+    // เรนเดอร์ 3 งานหลัก + กรองตามคำค้นหาและหมวดหมู่
     function renderContent() {
       const q = currentSearch.trim().toLowerCase();
 
-      // 1. ควบคุมการแสดงผล Featured Section (ระบบคุมวัสดุ)
+      // 1. ควบคุมการแสดงผล Featured Section (ระบบคุมพัสดุ)
       const featuredEl = document.getElementById('featuredSection');
       const featuredText = featuredEl.getAttribute('data-searchable').toLowerCase();
       const showFeatured =
@@ -778,31 +642,30 @@
       let visibleCards = 0;
 
       const html = PORTAL_CONFIG.divisions
-        .map((div, divIdx) => {
+        .map((div) => {
           if (activeFilter !== 'all' && activeFilter !== div.category) return '';
 
-          const theme = THEME_STYLES[div.theme] || THEME_STYLES.sky;
+          const theme = THEME_STYLES[div.theme] || THEME_STYLES.cyan;
           const divMatches =
             !q ||
             div.titleTh.toLowerCase().includes(q) ||
-            div.titleEn.toLowerCase().includes(q) ||
-            div.desc.toLowerCase().includes(q);
+            div.titleEn.toLowerCase().includes(q);
 
-          const matchedLinks = div.links
-            .map((link, linkIdx) => ({ ...link, linkIdx }))
-            .filter((link) => divMatches || link.title.toLowerCase().includes(q));
+          const matchedLinks = div.links.filter(
+            (link) => divMatches || link.title.toLowerCase().includes(q)
+          );
 
           if (matchedLinks.length === 0) return '';
           visibleCards++;
 
           const linksHtml = matchedLinks
             .map((link) => {
-              const configPath = `PORTAL_CONFIG.divisions[${divIdx}].links[${link.linkIdx}].url`;
               const isReady = !isPlaceholder(link.url);
               return `
-                <button
-                  type="button"
-                  onclick="openLink('${link.url}', '${configPath}', '${link.title}')"
+                <a
+                  href="${link.url}"
+                  ${isReady ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                  onclick="handleSystemClick(event, '${link.url}')"
                   class="w-full group/link flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left text-sm text-slate-700 dark:text-slate-200 bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 ${theme.linkHover} transition-all"
                 >
                   <span class="font-medium leading-snug">${link.title}</span>
@@ -810,7 +673,7 @@
                     ${isReady ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
                     <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover/link:text-current group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"></i>
                   </span>
-                </button>
+                </a>
               `;
             })
             .join('');
@@ -823,27 +686,24 @@
               <div class="p-6 flex flex-col flex-grow justify-between gap-5">
                 <div class="space-y-4">
                   <div class="flex items-start justify-between gap-3">
-                    <!-- ไอคอนกล่อง 3D Glossy -->
+                    <!-- กล่องไอคอน 3D Glossy -->
                     <div
-                      class="icon-3d w-13 h-13 p-3 rounded-2xl bg-gradient-to-br ${theme.iconBg} text-white flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+                      class="icon-3d w-12 h-12 rounded-2xl bg-gradient-to-br ${theme.iconBg} text-white flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
                       style="--glow-color: ${theme.glowColor};"
                     >
                       <i data-lucide="${div.icon}" class="w-6 h-6"></i>
                     </div>
                     <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      ${matchedLinks.length} ระบบย่อย
+                      ${matchedLinks.length} ระบบงาน
                     </span>
                   </div>
 
                   <div>
-                    <h3 class="font-heading font-bold text-slate-900 dark:text-white text-lg leading-snug">
+                    <h3 class="font-bold text-slate-900 dark:text-white text-lg leading-snug">
                       ${div.titleTh}
                     </h3>
-                    <p class="text-xs font-semibold ${theme.subText} mt-1">
+                    <p class="text-xs font-semibold font-display ${theme.subText} mt-1">
                       ${div.titleEn}
-                    </p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-                      ${div.desc}
                     </p>
                   </div>
                 </div>
@@ -864,46 +724,7 @@
       document.getElementById('emptyState').classList.toggle('hidden', !showEmpty);
       divisionsSection.classList.toggle('hidden', activeFilter === 'central' && showFeatured);
 
-      // 3. เรนเดอร์ Quick Links Strip
-      renderQuickLinks(q);
-
       if (window.lucide) lucide.createIcons();
-    }
-
-    function renderQuickLinks(q = '') {
-      const container = document.getElementById('quickLinksGrid');
-      const colorMap = {
-        violet: 'bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400',
-        amber: 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400',
-        sky: 'bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400',
-      };
-
-      const filtered = PORTAL_CONFIG.quickLinks.filter(
-        (item) => !q || item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)
-      );
-
-      container.innerHTML = filtered
-        .map(
-          (item) => `
-          <button
-            type="button"
-            onclick="openLink('${item.url}', '${item.configKey}', '${item.title}')"
-            class="glass-card group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl border border-white/80 dark:border-slate-800 hover:border-violet-300 dark:hover:border-violet-500/60 shadow-md shadow-slate-900/5 text-left"
-          >
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-2xl ${colorMap[item.color] || colorMap.violet} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="font-heading font-semibold text-sm text-slate-900 dark:text-white truncate">${item.title}</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${item.subtitle}</div>
-              </div>
-            </div>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 shrink-0 transition-colors"></i>
-          </button>
-        `
-        )
-        .join('');
     }
 
     function setFilter(filterId) {
@@ -927,33 +748,35 @@
       renderFilterPills();
     }
 
-    // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+
+      // ตั้งค่าข้อมูลหน่วยงานและลิงก์หลัก
       document.getElementById('currentYear').textContent = new Date().getFullYear() + 543;
       document.getElementById('navOrgTitle').textContent = PORTAL_CONFIG.org.title;
       document.getElementById('navOrgSubtitle').textContent = PORTAL_CONFIG.org.subtitle;
       document.getElementById('footerContact').textContent = PORTAL_CONFIG.org.contact;
 
+      const navInvBtn = document.getElementById('navInventoryBtn');
+      const heroInvBtn = document.getElementById('heroInventoryBtn');
+      if (navInvBtn) navInvBtn.href = PORTAL_CONFIG.inventory.mainUrl;
+      if (heroInvBtn) heroInvBtn.href = PORTAL_CONFIG.inventory.mainUrl;
+
+      // เริ่มต้นนาฬิกาเรียลไทม์
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
 
+      // เรนเดอร์ส่วนประกอบทั้งหมด
       renderFilterPills();
       renderInventoryMiniCards();
       renderContent();
 
-      // Event ค้นหาแบบ Real-time
+      // ระบบค้นหาแบบ Real-time
       document.getElementById('instantSearch').addEventListener('input', (e) => {
         currentSearch = e.target.value;
         document.getElementById('clearSearchBtn').classList.toggle('hidden', !currentSearch.trim());
         renderContent();
-      });
-
-      // ปิด Modal เมื่อคลิกพื้นหลัง
-      ['linkWarningModal', 'guideModal'].forEach((id) => {
-        document.getElementById(id).addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeModal(id);
-        });
       });
     });
   </script>
