@@ -97,6 +97,17 @@
       transform: translateY(-1px);
     }
 
+    /* ปุ่มสีฟ้าไซอัน-เทอร์ควอยซ์ Shimmer */
+    .btn-cyan-shimmer {
+      background: linear-gradient(110deg, #06b6d4 0%, #22d3ee 35%, #a5f3fc 50%, #06b6d4 65%, #0284c7 100%);
+      background-size: 220% 100%;
+      animation: shimmer 3.4s linear infinite;
+    }
+    .btn-cyan-shimmer:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
     /* กล่องไอคอน 3D Glossy */
     .icon-3d {
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 10px 22px -6px var(--glow-color, rgba(99, 102, 241, 0.45));
@@ -150,10 +161,10 @@
         </div>
       </a>
 
-      <!-- ด้านขวา: นาฬิกาเรียลไทม์ + ปุ่มสลับ Light/Dark Mode -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- ด้านขวา: นาฬิกาเรียลไทม์ + ปุ่มสลับ Light/Dark Mode + ปุ่มลัด -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <!-- Real-time Thai Date & Clock -->
-        <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/80 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/80 text-xs font-medium text-slate-600 dark:text-slate-300">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-violet-600 dark:text-violet-400"></i>
           <span id="liveClockText" class="font-display tabular-nums">กำลังโหลดเวลา...</span>
         </div>
@@ -171,13 +182,25 @@
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
 
+        <!-- ปุ่มลัดเข้าระบบเทศบัญญัติ -->
+        <a
+          id="navBudgetBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-cyan-600/25 transition-all active:scale-95"
+        >
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>เทศบัญญัติฯ</span>
+        </a>
+
         <!-- ปุ่มลัดเข้าระบบคุมพัสดุ -->
         <a
           id="navInventoryBtn"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-violet-600/25 transition-all active:scale-95"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-violet-600/25 transition-all active:scale-95"
         >
           <i data-lucide="package" class="w-4 h-4"></i>
           <span>คุมพัสดุ</span>
@@ -187,7 +210,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-10 sm:space-y-14">
+  <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-10 sm:space-y-12">
 
     <!-- ==================== 2. HERO SECTION, SEARCH & FILTER PILLS ==================== -->
     <section class="text-center max-w-4xl mx-auto space-y-6">
@@ -207,7 +230,7 @@
           </span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          เชื่อมต่อระบบคุมพัสดุ การพัฒนาหลักสูตร สื่อเทคโนโลยีและนวัตกรรม และฐานข้อมูลสถิติทางการศึกษาของสำนักการศึกษา เทศบาลนครสุราษฎร์ธานี ไว้ในหน้าเดียว
+          เชื่อมต่อระบบคุมพัสดุ ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส การพัฒนาหลักสูตร สื่อเทคโนโลยีและนวัตกรรม และฐานข้อมูลสถิติทางการศึกษา ไว้ในหน้าเดียว
         </p>
       </div>
 
@@ -220,7 +243,7 @@
             <input
               type="text"
               id="instantSearch"
-              placeholder="ค้นหาระบบงาน เช่น คุมพัสดุ, เบิกจ่าย, นิเทศ, E-Learning, สถิติ..."
+              placeholder="ค้นหาระบบงาน เช่น คุมพัสดุ, เทศบัญญัติ, ไตรมาส, นิเทศ, E-Learning, สถิติ..."
               class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-700/80 text-sm sm:text-base text-slate-800 dark:text-white placeholder:text-slate-400 focus:outline-none shadow-lg shadow-slate-900/5"
             />
             <button
@@ -242,62 +265,122 @@
       </div>
     </section>
 
-    <!-- ==================== 3. FEATURED BENTO CARD (ระบบคุมพัสดุ ฝ่ายวิชาการ) ==================== -->
-    <section id="featuredSection" data-category="central" data-searchable="ระบบคุมพัสดุ คุมวัสดุ ฝ่ายวิชาการ google apps script รายการพัสดุในคลัง เบิก-จ่ายพัสดุออนไลน์ ตรวจสอบสถานะ">
-      <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#1E1B4B] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-violet-950/30 border border-violet-400/20">
-        <!-- แสง Glow ประดับพื้นหลัง -->
-        <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
-        <div class="pointer-events-none hidden lg:flex absolute right-[42%] top-8 opacity-15 animate-float">
-          <i data-lucide="boxes" class="w-36 h-36 text-amber-200"></i>
-        </div>
-
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- ฝั่งซ้าย: รายละเอียด & ปุ่มสีทอง Shimmer -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
-                ระบบงานส่วนกลาง • ไฮไลต์
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-violet-100 text-xs font-medium">
-                <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
-                Google Apps Script
-              </span>
-            </div>
-
-            <div class="space-y-2.5">
-              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                ระบบคุมพัสดุ ฝ่ายวิชาการ
-              </h2>
-              <p class="text-sm sm:text-base text-violet-100/85 leading-relaxed max-w-xl">
-                บริหารจัดการคลังพัสดุสำนักงาน บันทึกการเบิก-จ่ายออนไลน์ ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานได้อย่างสะดวกรวดเร็ว
-              </p>
-            </div>
-
-            <!-- ปุ่มหลักสีทอง-อำพัน Shimmer -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                id="heroInventoryBtn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-gold-shimmer inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/30 transition-all active:scale-95"
-              >
-                <i data-lucide="package-check" class="w-5 h-5"></i>
-                <span>เข้าสู่ระบบคุมพัสดุ</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </a>
-            </div>
+    <!-- ==================== 3. FEATURED SYSTEMS (ระบบพร้อมใช้งานหลัก) ==================== -->
+    <div class="space-y-6">
+      <!-- 3.1 FEATURED BENTO CARD: ระบบคุมพัสดุ ฝ่ายวิชาการ -->
+      <section id="featuredSection" data-category="central" data-searchable="ระบบคุมพัสดุ คุมวัสดุ ฝ่ายวิชาการ google apps script รายการพัสดุในคลัง เบิก-จ่ายพัสดุออนไลน์ ตรวจสอบสถานะ">
+        <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#1E1B4B] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-violet-950/30 border border-violet-400/20">
+          <!-- แสง Glow ประดับพื้นหลัง -->
+          <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+          <div class="pointer-events-none hidden lg:flex absolute right-[42%] top-8 opacity-15 animate-float">
+            <i data-lucide="boxes" class="w-36 h-36 text-amber-200"></i>
           </div>
 
-          <!-- ฝั่งขวา: 3 Mini Glass Shortcut Cards -->
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3" id="inventoryMiniCards">
-            <!-- เรนเดอร์จาก PORTAL_CONFIG.inventory.miniCards -->
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- ฝั่งซ้าย: รายละเอียด & ปุ่มสีทอง Shimmer -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                  ระบบงานส่วนกลาง • ไฮไลต์
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-violet-100 text-xs font-medium">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+                  Google Apps Script
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                  ระบบคุมพัสดุ ฝ่ายวิชาการ
+                </h2>
+                <p class="text-sm sm:text-base text-violet-100/85 leading-relaxed max-w-xl">
+                  บริหารจัดการคลังพัสดุสำนักงาน บันทึกการเบิก-จ่ายออนไลน์ ตรวจสอบสต็อกคงเหลือแบบเรียลไทม์ และสรุปรายงานได้อย่างสะดวกรวดเร็ว
+                </p>
+              </div>
+
+              <!-- ปุ่มหลักสีทอง-อำพัน Shimmer -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  id="heroInventoryBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-gold-shimmer inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/30 transition-all active:scale-95"
+                >
+                  <i data-lucide="package-check" class="w-5 h-5"></i>
+                  <span>เข้าสู่ระบบคุมพัสดุ</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- ฝั่งขวา: 3 Mini Glass Shortcut Cards -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3" id="inventoryMiniCards">
+              <!-- เรนเดอร์จาก PORTAL_CONFIG.inventory.miniCards -->
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- 3.2 FEATURED BENTO CARD: ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส -->
+      <section id="featuredBudgetSection" data-category="data" data-searchable="ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส เทศบัญญัติ งบประมาณ ติดตามผล ไตรมาส เบิกจ่าย แผนงาน google apps script">
+        <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#082F49] via-[#0F172A] to-[#172554] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-cyan-950/30 border border-cyan-400/20">
+          <!-- แสง Glow ประดับพื้นหลัง -->
+          <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-blue-500/25 blur-3xl"></div>
+          <div class="pointer-events-none hidden lg:flex absolute right-[42%] top-8 opacity-15 animate-float">
+            <i data-lucide="bar-chart-big" class="w-36 h-36 text-cyan-200"></i>
+          </div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- ฝั่งซ้าย: รายละเอียด & ปุ่มสีฟ้าไซอัน Shimmer -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/30 text-cyan-200 text-xs font-semibold">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-cyan-300"></i>
+                  งานข้อมูลและสถิติฯ • พร้อมใช้งาน
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-100 text-xs font-medium">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+                  Google Apps Script
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                  ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส
+                </h2>
+                <p class="text-sm sm:text-base text-sky-100/85 leading-relaxed max-w-xl">
+                  สืบค้นข้อมูลเทศบัญญัติงบประมาณ ตรวจสอบความก้าวหน้าการดำเนินงานและการเบิกจ่ายรายไตรมาส พร้อมแดชบอร์ดสรุปภาพรวมแบบเรียลไทม์
+                </p>
+              </div>
+
+              <!-- ปุ่มหลักสีฟ้าไซอัน Shimmer -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  id="heroBudgetBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-cyan-shimmer inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-cyan-500/30 transition-all active:scale-95"
+                >
+                  <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                  <span>เข้าสู่ระบบข้อมูลเทศบัญญัติฯ</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- ฝั่งขวา: 3 Mini Glass Shortcut Cards -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3" id="budgetMiniCards">
+              <!-- เรนเดอร์จาก PORTAL_CONFIG.budgetTracking.miniCards -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- ==================== 4. 3 งานหลัก ฝ่ายวิชาการ (3-COLUMN BENTO GRID) ==================== -->
     <section id="divisionsSection" class="space-y-6">
@@ -381,14 +464,15 @@
   <!-- ==================== PORTAL CONFIGURATION & INTERACTIVE LOGIC ==================== -->
   <script>
     /**
-- ============================================================================
-- PORTAL_CONFIG — ศูนย์รวมการตั้งค่าลิงก์ทั้งหมด (แก้ไขที่นี่จุดเดียว!)
-- ============================================================================
-- หากต้องการเพิ่มลิงก์ Google Apps Script หรือเว็บไซต์ในอนาคต
-- สามารถนำ URL จริงมาวางแทนเครื่องหมาย '#' ได้เลยครับ
-- ============================================================================
+     * ============================================================================
+     * PORTAL_CONFIG — ศูนย์รวมการตั้งค่าลิงก์ทั้งหมด (แก้ไขที่นี่จุดเดียว!)
+     * ============================================================================
+     * หากต้องการเพิ่มหรือเปลี่ยนลิงก์ Google Apps Script ในอนาคต
+     * สามารถนำ URL จริงมาวางแทนที่ตัวแปรด้านล่างหรือแทนเครื่องหมาย '#' ได้เลยครับ
+     * ============================================================================
      */
     const INVENTORY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9Q5YhX2X2ZdmDGWJtgtFLFebQC-dGT2fvnys3Dt80Utbwaddl27hDleIOIpr14SXYNg/exec';
+    const BUDGET_TRACKING_URL = 'https://script.google.com/macros/s/AKfycbxyx1wOc474nRaAfgIKwXrvRk_jhOB0A_eB44O2gP-TLyaB_0eCjGbipQY-9_T1Wm1R/exec';
 
     const PORTAL_CONFIG = {
       org: {
@@ -397,7 +481,7 @@
         contact: 'ถ.ตลาดใหม่ ต.ตลาด อ.เมือง จ.สุราษฎร์ธานี 84000 • โทร. 077-272559',
       },
 
-      // ⭐ 1. ระบบคุมพัสดุ ฝ่ายวิชาการ (เชื่อมต่อ Google Apps Script เรียบร้อยแล้ว)
+      // ⭐ 1. ระบบคุมพัสดุ ฝ่ายวิชาการ
       inventory: {
         mainUrl: INVENTORY_SCRIPT_URL,
         miniCards: [
@@ -422,7 +506,32 @@
         ],
       },
 
-      // ⭐ 2. โครงสร้าง 3 งานหลัก ฝ่ายวิชาการ
+      // ⭐ 2. ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส
+      budgetTracking: {
+        mainUrl: BUDGET_TRACKING_URL,
+        miniCards: [
+          {
+            title: 'ข้อมูลเทศบัญญัติงบประมาณ',
+            subtitle: 'ตรวจสอบแผนงาน โครงการ และงบประมาณ',
+            icon: 'landmark',
+            url: BUDGET_TRACKING_URL,
+          },
+          {
+            title: 'ติดตามผลรายไตรมาส',
+            subtitle: 'รายงานความก้าวหน้าและผลเบิกจ่าย Q1–Q4',
+            icon: 'calendar-range',
+            url: BUDGET_TRACKING_URL,
+          },
+          {
+            title: 'สรุปภาพรวมและรายงาน',
+            subtitle: 'ดูสถิติและวิเคราะห์ผลดำเนินงาน',
+            icon: 'pie-chart',
+            url: BUDGET_TRACKING_URL,
+          },
+        ],
+      },
+
+      // ⭐ 3. โครงสร้าง 3 งานหลัก ฝ่ายวิชาการ
       divisions: [
         {
           id: 'curriculum',
@@ -460,6 +569,7 @@
           titleTh: 'งานบริการข้อมูล สถิติ ช่วยเหลือให้คำแนะนำทางวิชาการ',
           titleEn: 'Data, Statistics & Academic Advisory',
           links: [
+            { title: 'ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส', url: BUDGET_TRACKING_URL },
             { title: 'ฐานข้อมูลสารสนเทศการศึกษา', url: '#' },
             { title: 'บริการข้อมูลสถิติและรายงานวิชาการ', url: '#' },
             { title: 'ให้คำแนะนำและช่วยเหลือทางวิชาการ', url: '#' },
@@ -624,11 +734,40 @@
         .join('');
     }
 
+    // เรนเดอร์ Mini Glass Cards ในกล่องระบบข้อมูลเทศบัญญัติฯ
+    function renderBudgetMiniCards() {
+      const container = document.getElementById('budgetMiniCards');
+      container.innerHTML = PORTAL_CONFIG.budgetTracking.miniCards
+        .map((card) => {
+          return `
+            <a
+              href="${card.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleSystemClick(event, '${card.url}')"
+              class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 hover:border-cyan-300/40 text-left backdrop-blur-md transition-all hover:-translate-y-0.5"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/25 to-blue-400/25 border border-white/15 text-cyan-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <i data-lucide="${card.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm text-white truncate">${card.title}</div>
+                  <div class="text-xs text-sky-200/80 truncate">${card.subtitle}</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-sky-300 group-hover:text-cyan-300 group-hover:translate-x-1 transition-all shrink-0"></i>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
     // เรนเดอร์ 3 งานหลัก + กรองตามคำค้นหาและหมวดหมู่
     function renderContent() {
       const q = currentSearch.trim().toLowerCase();
 
-      // 1. ควบคุมการแสดงผล Featured Section (ระบบคุมพัสดุ)
+      // 1. ควบคุมการแสดงผล Featured Section 1 (ระบบคุมพัสดุ)
       const featuredEl = document.getElementById('featuredSection');
       const featuredText = featuredEl.getAttribute('data-searchable').toLowerCase();
       const showFeatured =
@@ -636,7 +775,15 @@
         (!q || featuredText.includes(q));
       featuredEl.classList.toggle('hidden', !showFeatured);
 
-      // 2. เรนเดอร์ 3 งานหลัก
+      // 2. ควบคุมการแสดงผล Featured Section 2 (ระบบข้อมูลเทศบัญญัติฯ)
+      const featuredBudgetEl = document.getElementById('featuredBudgetSection');
+      const featuredBudgetText = featuredBudgetEl.getAttribute('data-searchable').toLowerCase();
+      const showFeaturedBudget =
+        (activeFilter === 'all' || activeFilter === 'data') &&
+        (!q || featuredBudgetText.includes(q));
+      featuredBudgetEl.classList.toggle('hidden', !showFeaturedBudget);
+
+      // 3. เรนเดอร์ 3 งานหลัก
       const grid = document.getElementById('divisionsGrid');
       const divisionsSection = document.getElementById('divisionsSection');
       let visibleCards = 0;
@@ -670,7 +817,7 @@
                 >
                   <span class="font-medium leading-snug">${link.title}</span>
                   <span class="flex items-center gap-1.5 shrink-0">
-                    ${isReady ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
+                    ${isReady ? '<span class="w-2 h-2 rounded-full bg-emerald-500" title="พร้อมใช้งาน"></span>' : ''}
                     <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover/link:text-current group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"></i>
                   </span>
                 </a>
@@ -720,7 +867,7 @@
       grid.innerHTML = html;
 
       // แสดง/ซ่อน Empty State
-      const showEmpty = !showFeatured && visibleCards === 0;
+      const showEmpty = !showFeatured && !showFeaturedBudget && visibleCards === 0;
       document.getElementById('emptyState').classList.toggle('hidden', !showEmpty);
       divisionsSection.classList.toggle('hidden', activeFilter === 'central' && showFeatured);
 
@@ -763,6 +910,11 @@
       if (navInvBtn) navInvBtn.href = PORTAL_CONFIG.inventory.mainUrl;
       if (heroInvBtn) heroInvBtn.href = PORTAL_CONFIG.inventory.mainUrl;
 
+      const navBudgetBtn = document.getElementById('navBudgetBtn');
+      const heroBudgetBtn = document.getElementById('heroBudgetBtn');
+      if (navBudgetBtn) navBudgetBtn.href = PORTAL_CONFIG.budgetTracking.mainUrl;
+      if (heroBudgetBtn) heroBudgetBtn.href = PORTAL_CONFIG.budgetTracking.mainUrl;
+
       // เริ่มต้นนาฬิกาเรียลไทม์
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
@@ -770,6 +922,7 @@
       // เรนเดอร์ส่วนประกอบทั้งหมด
       renderFilterPills();
       renderInventoryMiniCards();
+      renderBudgetMiniCards();
       renderContent();
 
       // ระบบค้นหาแบบ Real-time
