@@ -265,10 +265,10 @@
       </div>
     </section>
 
-    <!-- ==================== 3. FEATURED SYSTEMS (ระบบพร้อมใช้งานหลัก) ==================== -->
+    <!-- ==================== 3. FEATURED SYSTEMS (ระบบงานส่วนกลาง) ==================== -->
     <div class="space-y-6">
       <!-- 3.1 FEATURED BENTO CARD: ระบบคุมพัสดุ ฝ่ายวิชาการ -->
-      <section id="featuredSection" data-category="central" data-searchable="ระบบคุมพัสดุ คุมวัสดุ ฝ่ายวิชาการ google apps script รายการพัสดุในคลัง เบิก-จ่ายพัสดุออนไลน์ ตรวจสอบสถานะ">
+      <section id="featuredSection" data-category="central" data-searchable="ระบบคุมพัสดุ คุมวัสดุ ฝ่ายวิชาการ ส่วนกลาง google apps script รายการพัสดุในคลัง เบิก-จ่ายพัสดุออนไลน์ ตรวจสอบสถานะ">
         <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#1E1B4B] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-violet-950/30 border border-violet-400/20">
           <!-- แสง Glow ประดับพื้นหลัง -->
           <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl"></div>
@@ -325,7 +325,7 @@
       </section>
 
       <!-- 3.2 FEATURED BENTO CARD: ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส -->
-      <section id="featuredBudgetSection" data-category="data" data-searchable="ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส เทศบัญญัติ งบประมาณ ติดตามผล ไตรมาส เบิกจ่าย แผนงาน google apps script">
+      <section id="featuredBudgetSection" data-category="central data" data-searchable="ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส เทศบัญญัติ งบประมาณ ติดตามผล ไตรมาส เบิกจ่าย แผนงาน ส่วนกลาง google apps script">
         <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-[#082F49] via-[#0F172A] to-[#172554] text-white p-6 sm:p-8 lg:p-10 shadow-2xl shadow-cyan-950/30 border border-cyan-400/20">
           <!-- แสง Glow ประดับพื้นหลัง -->
           <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl"></div>
@@ -339,8 +339,8 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/30 text-cyan-200 text-xs font-semibold">
-                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-cyan-300"></i>
-                  งานข้อมูลและสถิติฯ • พร้อมใช้งาน
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-300"></i>
+                  ระบบงานส่วนกลาง • พร้อมใช้งาน
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-100 text-xs font-medium">
                   <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
@@ -506,7 +506,7 @@
         ],
       },
 
-      // ⭐ 2. ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส
+      // ⭐ 2. ระบบข้อมูลเทศบัญญัติและติดตามผลรายไตรมาส (ระบบงานส่วนกลาง + งานข้อมูลและสถิติฯ)
       budgetTracking: {
         mainUrl: BUDGET_TRACKING_URL,
         miniCards: [
@@ -775,11 +775,11 @@
         (!q || featuredText.includes(q));
       featuredEl.classList.toggle('hidden', !showFeatured);
 
-      // 2. ควบคุมการแสดงผล Featured Section 2 (ระบบข้อมูลเทศบัญญัติฯ)
+      // 2. ควบคุมการแสดงผล Featured Section 2 (ระบบข้อมูลเทศบัญญัติฯ — อยู่ในระบบส่วนกลางและข้อมูลและสถิติฯ)
       const featuredBudgetEl = document.getElementById('featuredBudgetSection');
       const featuredBudgetText = featuredBudgetEl.getAttribute('data-searchable').toLowerCase();
       const showFeaturedBudget =
-        (activeFilter === 'all' || activeFilter === 'data') &&
+        (activeFilter === 'all' || activeFilter === 'central' || activeFilter === 'data') &&
         (!q || featuredBudgetText.includes(q));
       featuredBudgetEl.classList.toggle('hidden', !showFeaturedBudget);
 
@@ -869,7 +869,7 @@
       // แสดง/ซ่อน Empty State
       const showEmpty = !showFeatured && !showFeaturedBudget && visibleCards === 0;
       document.getElementById('emptyState').classList.toggle('hidden', !showEmpty);
-      divisionsSection.classList.toggle('hidden', activeFilter === 'central' && showFeatured);
+      divisionsSection.classList.toggle('hidden', activeFilter === 'central' && (showFeatured || showFeaturedBudget));
 
       if (window.lucide) lucide.createIcons();
     }
